@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   Taller en Casa — "El plano del taller"
+   Tokens normativos: DESIGN.md en la raíz del proyecto.
+   Papel celadón por defecto · bandas de Prusia como puntuación.
+   Sin sombras. Sin degradados. Radio 0. Ni #fff ni #000.
+   ─────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-celadon: #e3e9dd;
+  --color-celadon-hondo: #d2dbc9;
+  --color-prusia: #0a3140;
+  --color-prusia-honda: #06222e;
+  --color-yeso: #f4f0e6;
+  --color-yeso-sombra: #d9d2c0;
+  --color-bermellon: #d93b1e;
+  --color-grafito: #1a201c;
+  --color-trazo: #8b9a87;
+  --color-trazo-inv: #5e8da8;
+
+  /* Esmaltes: SOLO dentro de una pieza. Nunca en un control, fondo o texto. */
+  --color-esmalte-verde: #1b7a5c;
+  --color-esmalte-ocre: #d69a24;
+  --color-esmalte-vino: #8e2f4c;
+  --color-esmalte-turquesa: #2590a6;
+
+  --font-display: var(--fuente-archivo), "Arial Narrow", system-ui, sans-serif;
+  --font-rotulo: var(--fuente-azeret), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-none: 0px;
+  --ease-plano: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Contexto de superficie: tinta, línea y fondo cambian juntos.
+   La Regla del Contraste Invertido vive aquí. */
+:root {
+  --tinta: var(--color-grafito);
+  --linea: var(--color-trazo);
+  --fondo: var(--color-celadon);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-celadon);
+    color: var(--tinta);
+    font-family: var(--font-display);
+    font-size: 1.0625rem; /* 17px mínimo — público adulto en móvil */
+    line-height: 1.6;
+    font-synthesis-weight: none;
+  }
+
+  /* La Regla de Cero Radio */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: var(--color-bermellon);
+    color: var(--color-yeso);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bermellon);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* ── Superficies ───────────────────────────────────────────── */
+
+  /* Banda: sección completa de borde a borde. Nunca una tarjeta. */
+  .banda {
+    --tinta: var(--color-yeso);
+    --linea: var(--color-trazo-inv);
+    --fondo: var(--color-prusia);
+    background-color: var(--color-prusia);
+    color: var(--color-yeso);
+  }
+
+  .banda-honda {
+    --tinta: var(--color-yeso);
+    --linea: var(--color-trazo-inv);
+    --fondo: var(--color-prusia-honda);
+    background-color: var(--color-prusia-honda);
+    color: var(--color-yeso);
+  }
+
+  /* Lámina de yeso: portador de texto denso destacado */
+  .lamina {
+    --tinta: var(--color-grafito);
+    --linea: var(--color-yeso-sombra);
+    --fondo: var(--color-yeso);
+    background-color: var(--color-yeso);
+    color: var(--color-grafito);
+  }
+
+  /* ── Voz del plano ─────────────────────────────────────────── */
+
+  .rotulo {
+    font-family: var(--font-rotulo);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .rotulo-sm {
+    font-family: var(--font-rotulo);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* ── Texturas del plano ────────────────────────────────────── */
+
+  .reticula {
+    background-image: repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--linea) 42%, transparent) 0 1px,
+      transparent 1px 64px
+    );
+  }
+
+  @media (min-width: 768px) {
+    .reticula {
+      background-image: repeating-linear-gradient(
+        to right,
+        color-mix(in srgb, var(--linea) 38%, transparent) 0 1px,
+        transparent 1px 96px
+      );
+    }
+  }
+
+  /* Rayado de sección a 45°: corte, interior, agotado */
+  .rayado {
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--linea) 70%, transparent) 0 1px,
+      transparent 1px 8px
+    );
+  }
+
+  /* ── Controles ─────────────────────────────────────────────── */
+
+  .boton {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 18px 32px 18px 44px;
+    background-color: var(--color-bermellon);
+    color: var(--color-yeso);
+    border: 1px solid var(--color-bermellon);
+    cursor: pointer;
+    transition:
+      background-color 150ms linear,
+      color 150ms linear;
+  }
+
+  .boton::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background-color: currentColor;
+  }
+
+  .boton:hover {
+    background-color: var(--fondo);
+    color: var(--color-bermellon);
+  }
+
+  .boton-fantasma {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 18px 32px;
+    background-color: transparent;
+    color: var(--tinta);
+    border: 1px solid var(--tinta);
+    cursor: pointer;
+    transition:
+      border-color 150ms linear,
+      color 150ms linear;
+  }
+
+  .boton-fantasma:hover {
+    border-color: var(--color-bermellon);
+    color: var(--color-bermellon);
+  }
+
+  .llave-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: transparent;
+    color: var(--tinta);
+    border: 1px solid color-mix(in srgb, var(--linea) 90%, transparent);
+    cursor: pointer;
+    transition:
+      background-color 150ms linear,
+      color 150ms linear,
+      border-color 150ms linear;
+  }
+
+  .llave-chip:hover {
+    border-color: var(--tinta);
+  }
+
+  .llave-chip[aria-pressed="true"],
+  .llave-chip[data-activo="true"] {
+    background-color: var(--tinta);
+    color: var(--fondo);
+    border-color: var(--tinta);
+  }
+
+  /* La única forma redonda del sistema: la llave de registro */
+  .llave {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    flex: none;
+  }
+
+  .llave-chip[aria-pressed="true"] .llave,
+  .llave-chip[data-activo="true"] .llave {
+    background-color: var(--color-bermellon);
+    border-color: var(--color-bermellon);
+  }
+
+  .llave-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    flex: none;
+    font-family: var(--font-rotulo);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  /* Tarjeta de catálogo con rótulo de plano */
+  .ficha {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid color-mix(in srgb, var(--linea) 85%, transparent);
+    background-color: transparent;
+    transition: border-color 150ms linear;
+  }
+
+  .ficha:hover {
+    border-color: var(--tinta);
+  }
+
+  .ficha-rotulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--linea) 85%, transparent);
+    padding: 12px 16px;
+  }
+
+  /* Campo de formulario sin caja */
+  .campo {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 0;
+    background-color: transparent;
+    color: var(--tinta);
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--linea) 90%, transparent);
+    outline: none;
+  }
+
+  .campo:focus {
+    border-bottom: 2px solid var(--color-bermellon);
+  }
+}
+
+@utility tinta-100 {
+  color: var(--tinta);
+}
+@utility tinta-90 {
+  color: color-mix(in srgb, var(--tinta) 90%, transparent);
+}
+@utility tinta-70 {
+  color: color-mix(in srgb, var(--tinta) 70%, transparent);
+}
+@utility tinta-55 {
+  color: color-mix(in srgb, var(--tinta) 55%, transparent);
+}
+@utility borde-linea {
+  border-color: color-mix(in srgb, var(--linea) 80%, transparent);
+}
+@utility divide-linea {
+  & > * + * {
+    border-color: color-mix(in srgb, var(--linea) 70%, transparent);
+  }
+}
+
+/* Entrada de trazo: las líneas se dibujan, nada rebota */
+@keyframes trazar {
+  from {
+    stroke-dashoffset: var(--largo, 400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trazo-anim {
+  stroke-dasharray: var(--largo, 400);
+  animation: trazar 620ms var(--ease-plano) forwards;
+  animation-delay: var(--retardo, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .trazo-anim {
+    stroke-dashoffset: 0;
+  }
+}
